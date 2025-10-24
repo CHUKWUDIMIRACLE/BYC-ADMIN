@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | BYC</title>
+    <!-- <script src="./js/oAuth.js"></script> -->
+    <!-- Bootstrap CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
+    <link rel="shortcut icon" href="./images/BYC LOGO JPG FILE 1.png">
+    <!-- Linewesome -->
+    <link rel="stylesheet" href="lineawesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- <script src="./js/oAuth.js"></script> -->
+</head>
+<body onload="totalBlog(), getAllBlog(),fillAdminName()"> <!--onload="dashboardApi(), getCategoryList()"-->
+    <div class="pagemodal">
+        <div class="preloader">
+            <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid" class="lds-ripple" style="background:0 0"><circle cx="50" cy="50" r="4.719" fill="none" stroke="#1D3F72" stroke-width="2"><animate attributeName="r" calcMode="spline" values="0;40" keyTimes="0;1" dur="3" keySplines="0 0.2 0.8 1" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" calcMode="spline" values="1;0" keyTimes="0;1" dur="3" keySplines="0.2 0 0.8 1" begin="-1.5s" repeatCount="indefinite"/></circle><circle cx="50" cy="50" r="27.591" fill="none" stroke="#5699D2" stroke-width="2"><animate attributeName="r" calcMode="spline" values="0;40" keyTimes="0;1" dur="3" keySplines="0 0.2 0.8 1" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" calcMode="spline" values="1;0" keyTimes="0;1" dur="3" keySplines="0.2 0 0.8 1" begin="0s" repeatCount="indefinite"/></circle></svg>
+        </div>
+    </div>
+   <input type="checkbox" id="nav-toggle">
+    <div class="sidebar bg-dark">
+        <div class="sidebar-brand">
+            <!-- <img class="uk-margin-small-right in-offset-top-10" src="img/nan.png" alt="wave" width="95" height="50" data-uk-img> -->
+            BYC BLOG
+        </div>
+        <div class="sidebar-menu">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" style="text-decoration: none;">
+                            <span class="lar la-chart-bar" style="color: #B6CC00;"></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                    <a href="categories.html"  style="text-decoration: none;">
+                            <span class="las la-layer-group" style="color: #B6CC00;"></span>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                     <li>
+                        <a href="product.html" style="text-decoration: none;"><span class="las la-file-upload" style="color: #b6cc00;"></span>Products</a>
+                        </li>
+                    <li>
+                        <a href="orders.html" style="text-decoration: none;">
+                            <span class="las la-file-upload" style="color: #B6CC00;"></span>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Blog.html" class="active" style="text-decoration: none;">
+                            <span class="las la-blog" style="color: #B6CC00;"></span>
+                            <span>Blog</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="customer.html"  style="text-decoration: none;">
+                        <span class="las la-address-book" style="color: #B6CC00;"></span>
+                        <span>Customer</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin.html" style="text-decoration: none;">
+                            <span class="las la-file-upload" style="color: #B6CC00;"></span>
+                            <span>Admin Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a onclick="logout()" style="text-decoration: none;">
+                            <span class="las la-lock" style="color: #B6CC00;"></span>
+                            <span class="logspan">Logout</span>
+                        </a>
+                    </li>
+            </ul>
+        </div>
+    </div>
+    <div class="main-content">
+       <header class="d-flex align-items-center">
+           <h2>
+               <label for="nav-toggle">
+                   <span class="las la-bars"></span>
+               </label>
+                <span id="adminId"></span>
+           </h2>
+           <button class="p-2 btn text-light" style="background-color: #BD3A3A; border-radius: 10px; outline: none; border: none;" onclick="showModal('createBlog')">
+                create Blog
+            </button>
+        </header>
+       <main>
+            <div class="dash-cards mb-5">
+                <div class="card-single">
+                    <div class="card-body">
+                        <p class=" las la-layer-group" style="color: #B6CC00; font-size: 30px; margin-bottom: 0;"></p>
+                        <div class="mb-2 d-flex justify-content-between align-items-center">
+                            <span class="font-weight-bolder ">Total Blogs</span>
+                            <span class="font-weight-bold" id="blog" style="font-size: 20px;"></span>
+                        </div>
+                        <h3>$84,573</h3>
+                        <small class="text-success">+4.2%</small>
+                    </div>
+                </div>
+                <!-- <div class="card-single mt-3">
+                    <div class="card-body">
+                        <i class="fa-solid fa-bag-shopping fa-xs" style="color: #B6CC00; font-size: 25px; margin-top: 10px;"></i>
+                        <div class="mb-2 d-flex justify-content-between align-items-center">
+                            <span class="font-weight-bold mr-2">Total Order:</span>
+                            <span class="font-weight-bold" id="total-orders" style="font-size: 15px;">492</span>
+                        </div>
+                        <h3>$100,000</h3>
+                        <small class="text-success">+4.2%</small>
+                    </div>
+                </div> -->
+                <!-- <div class="card-single mt-3">
+                    <div class="card-body">
+                        <p class=" las la-layer-group" style="color: #B6CC00; font-size: 35px; margin-bottom: 0;"></p>
+                        <div class="mb-1 d-flex justify-content-between align-items-center">
+                            <span class="font-weight-bold mr-2">Total Customer:</span>
+                            <span class="font-weight-bold" id="total-customers" style="font-size: 14px;">200</span>
+                        </div>
+                        <h3>$50,000</h3>
+                        <small class="text-success">+5.2%</small>
+                    </div>
+                </div> -->
+            </div>
+            <!-- post api route for createBlog -->
+            <div  class="row" style="margin-top: 15%;" >
+               <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12" style="display: none; margin-bottom: 9%; overflow: visible !important;" id="createBlog">
+                    <form id="BlogForm" >
+                        <div class="modal-headers d-flex align-items-center justify-content-between mb-5">
+                            <h2>Create Blog</h2>
+                            <span class="close" onclick="closeModal('createBlog')">&times;</span>
+                        </div>
+                        <label for="Title" class="font-mulish font-size-14 font-weight-600">Blog Title</label>
+                        <input type="text" name="Title" id="Title" class="input mb-3">
+                        <label for="Blogcontent" class="font-mulish font-size-14 font-weight-600"> Blog Content</label>
+                        <input type="text" name="Blogcontent" id="Blogcontent" class="input mb-3">
+                        <label for="Blogimage" class="font-mulish font-size-14 font-weight-600"> Blog Image</label>
+                        <input type="text" name="Blogimage" id="Blogimage" class="input mb-3">
+                        <label for="Profile" class="font-mulish font-size-14 font-weight-600"> Profile Name</label>
+                        <input type="text" name="Profile" id="Profile" class="input mb-3">
+                        <label for="ProfileImage" class="font-mulish font-size-14 font-weight-600"> Profile Image</label>
+                        <input type="text" name="ProfileImage" id="ProfileImage" class="input mb-3">
+                        <label for="Proff" class="font-mulish font-size-14 font-weight-600"> Profession</label>
+                        <input type="text" name="Proff" id="Proff" class="input mb-3">
+                        <label for="category">Select Category:</label>
+                        <select id="category" class="mb-4 p-2 rounded" name="category" style="width: 30%; border: 1px solid #BD3A3A;">
+                            <option value="Tech">Tech</option>
+                            <option value="Business">Business</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Education">Education</option>
+                            <option value="Others" >Others</option>
+                        </select>
+                        <button  class="button button-blue font-weight-700" type="button" onclick="createBlog(event)">
+                            <div class="spinner-border spinner-border-sm text-light spin" role="status">
+                                <span class="sr-only"></span>
+                            </div>
+                            Create Blog
+                        </button>
+                        <!-- <div class="preview"></div> -->
+                    </form>
+               </div>
+           </div>
+
+<div class="row" style=" margin-top: 12%;">
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class=" mb-4" id="allProducts">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                    <strong>Blog List</strong>
+                                    <button class="btn btn-sm btn-link" id="toggle-orders">View All</button>
+                            </div>
+                            <div class="table-responsive mb-5">
+                                <table class="table table-striped table-hover" id="blog-table">
+                                    <thead>
+                                        <tr >
+                                            <th class="bg-danger">Title</th>
+                                            <th class="bg-danger">Blog Image</th>
+                                            <th class="bg-danger">Content</th>
+                                            <th class="bg-danger">Profile Image</th>
+                                            <th class="bg-danger">Profile Name</th>
+                                            <th class="bg-danger">Profession</th>
+                                            <th class="bg-danger">Category</th>
+                                            <th class="bg-danger">Published</th>
+                                            <th class="bg-danger">Created At</th>
+                                            <th class="bg-danger "> Update | Pause </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="blog-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           <!-- put api call for updateCategory   -->
+            <div id="blog-modal" class="mymodal">
+               <div class="modal-content">
+                   <div class="modal-header" style="background-color: #BD3A3A;">
+                    <h2>UPDATE BLOG</h2>
+                       <span class="close" onclick="closeBlogModal()">&times;</span>
+                   </div>
+                   <div class="modal-body">
+                    <form id="updForm">
+                        <label for="updateTitle" class="font-mulish font-size-14 font-weight-600">Update title</label>
+                        <input type="text" name="updateTitle" id="updateTitle" class="input mb-3">
+                        <label for="updateContent" class="font-mulish font-size-14 font-weight-600">Content</label>
+                        <input type="text" name="updateContent" id="updateContent" class="input mb-3">
+                        <label for="updateBlogimage" class="font-mulish font-size-14 font-weight-600">Update Blog Image</label>
+                        <input type="text" name="updateBlogimage" id="updateBlogimage" class="input mb-3">
+                        <label for="updateProfile" class="font-mulish font-size-14 font-weight-600">Update Profile Name</label>
+                        <input type="text" name="updateProfile" id="updateProfile" class="input mb-3">
+                        <label for="updateProfileImage" class="font-mulish font-size-14 font-weight-600">Update Profile Image</label>
+                        <input type="text" name="updateProfileImage" id="updateProfileImage" class="input mb-3">
+                        <label for="updateProff" class="font-mulish font-size-14 font-weight-600">Update Profession</label>
+                        <input type="text" name="updateProff" id="updateProff" class="input mb-3">
+                        <label for="updateCat" class="font-mulish font-size-14 font-weight-600">Update Category</label>
+                        <select name="updateCat" id="updateCat">
+                            <option value="Tech">Tech</option>
+                            <option value="Business">Business</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Education">Education</option>
+                            <option value="Others" selected>Others</option>
+                        </select>
+                        <button class="button button-blue font-weight-700" onclick= " updateBlogModal(event)" >
+                            <div class="spinner-border spinner-border-sm text-light spin" role="status">
+                                <span class="sr-only"></span>
+                            </div>
+                            Update Blog
+                        </button>
+                    </form>
+                   </div>
+               </div>
+            </div>
+       </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-fQybjgWLrvvRgtW6bFlB7jaZrFsaBXjsOMm/tB9LTS58ONXgqbR9W8oWht/amnpF" crossorigin="anonymous"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom Javascript -->
+    <script src="./js/index.js"></script>
+</body>
+</html>

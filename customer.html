@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer | BYC</title>
+     <title>BLOG </title>
+    <!-- <script src="./js/oAuth.js"></script> -->
+    <!-- Bootstrap CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
+    <link rel="shortcut icon" href="./images/BYC LOGO JPG FILE 1.png">
+    <!-- Linewesome -->
+    <link rel="stylesheet" href="lineawesome/css/line-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- <script src="./js/oAuth.js"></script> -->
+</head>
+<body onload="fillAdminName()">
+
+        <div class="pagemodal">
+            <div class="preloader">
+                <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid" class="lds-ripple" style="background:0 0"><circle cx="50" cy="50" r="4.719" fill="none" stroke="#1D3F72" stroke-width="2"><animate attributeName="r" calcMode="spline" values="0;40" keyTimes="0;1" dur="3" keySplines="0 0.2 0.8 1" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" calcMode="spline" values="1;0" keyTimes="0;1" dur="3" keySplines="0.2 0 0.8 1" begin="-1.5s" repeatCount="indefinite"/></circle><circle cx="50" cy="50" r="27.591" fill="none" stroke="#5699D2" stroke-width="2"><animate attributeName="r" calcMode="spline" values="0;40" keyTimes="0;1" dur="3" keySplines="0 0.2 0.8 1" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" calcMode="spline" values="1;0" keyTimes="0;1" dur="3" keySplines="0.2 0 0.8 1" begin="0s" repeatCount="indefinite"/></circle></svg>
+            </div>
+         </div>
+        <input type="checkbox" id="nav-toggle">  
+
+
+
+        <div class="sidebar bg-dark">
+        <div class="sidebar-brand">
+        <!-- <img class="uk-margin-small-right in-offset-top-10" src="img/nan.png" alt="wave" width="95" height="50" data-uk-img> -->
+        BYC
+        </div>
+
+            <div class="sidebar-menu">
+        <ul>
+                <li>
+                <a href="dashboard.html" style="text-decoration: none;"><span class="lar la-chart-bar" style="color: #b6cc00;"></span><span>Dashboard</span></a>
+                </li>
+                <li>
+                <a href="categories.html" style="text-decoration: none;"><span class="las la-layer-group" style="color: #b6cc00;"></span><span>Categories</span></a>
+                </li>
+                <li>
+                <a href="product.html" class="" style="text-decoration: none;"><span class="las la-file-upload" style="color: #b6cc00;"></span><span>Products</span></a>
+                </li>
+                <li>
+                <a href="orders.html" class="" style="text-decoration: none;">
+                                <span class="las la-file-upload" style="color: #B6CC00;"></span>
+                                <span>Orders</span>
+                </a>
+                </li>
+                <li>
+                    <a href="Blog.html" class="" style="text-decoration: none;">
+                        <span class="las la-blog" style="color: #B6CC00;"></span>
+                        <span>Blog</span>
+                    </a>
+                </li>
+                <li>
+                            <a href="customer.html" class="active" style="text-decoration: none;">
+                            <span class="las la-address-book" style="color: #B6CC00;"></span>
+                            <span>Customer</span>
+                            </a>
+                </li>
+            
+                <li>
+                    <a href="admin.html" style="text-decoration: none;"><span class="las la-file-upload" style="color: #b6cc00;"></span><span>Admin Profile</span></a>
+                </li>
+                <li>
+                <a onclick="logout()" style="text-decoration: none;"><span class="las la-lock" style="color: #b6cc00;"></span><span class="logspan">Logout</span></a>
+                </li>
+        </ul>
+            </div>
+        </div>
+
+          <!-- <div class="main-content"> -->
+       <header>
+           <h2>
+               <label for="nav-toggle">
+                   <span class="las la-bars"></span>
+               </label>
+                <span id="adminId"></span>
+           </h2>
+        </header>
+
+
+        <section class="container py-4">
+      <div class="top-controls mb-3">
+            <h3 class="mb-3">Users</h3>
+          <div class="d-flex align-items-center " style="gap: 2rem;">
+            <small class="text-muted ">Showing <span id="visibleCount">0</span> of <span id="totalCount">0</span></small>
+            <button id="viewToggleBtn" class="btn btn-outline-primary btn-sm" style="background-color: #BD3A3A; border: none; color: black;">View All</button>
+          </div>
+      </div>
+        <div class="table-responsive">
+          <table class="table table-borderless align-middle" id="customersTable">
+            <thead>
+              <tr class="text-muted small">
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Location</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="text-end">Details</th>
+                <!-- <th scope="col" style="width:3rem;"></th> -->
+              </tr>
+            </thead>
+            <tbody id="customersTbody">
+              <!-- rows injected here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+  <!-- Bootstrap Modal -->
+ <!-- Bootstrap 4 Modal -->
+<div class="modal fade" id="customerModal" tabindex="-1" role="dialog" aria-labelledby="customerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+    <div class="modal-content w-100">
+      <div class="modal-header" style="background-color: #BD3A3A;">
+        <h5 class="modal-title" id="customerModalLabel">Customer Details</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <dl class="row mb-0">
+          <dt class="col-4">Name</dt><dd class="col-8" id="m-name"></dd>
+          <dt class="col-4">Company</dt><dd class="col-8" id="m-company"></dd>
+          <dt class="col-4">Email</dt><dd class="col-8" id="m-email"></dd>
+          <dt class="col-4">Phone</dt><dd class="col-8" id="m-phone"></dd>
+          <dt class="col-4">Address</dt><dd class="col-8" id="m-address"></dd>
+          <dt class="col-4">City</dt><dd class="col-8" id="m-city"></dd>
+          <dt class="col-4">State</dt><dd class="col-8" id="m-state"></dd>
+          <dt class="col-4">Country</dt><dd class="col-8" id="m-country"></dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" style="background-color: #BD3A3A;">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-fQybjgWLrvvRgtW6bFlB7jaZrFsaBXjsOMm/tB9LTS58ONXgqbR9W8oWht/amnpF" crossorigin="anonymous"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom Javascript -->
+    <script src="./js/index.js"></script>
+    
+</body>
+</html>
